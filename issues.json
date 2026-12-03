@@ -1,0 +1,20 @@
+[
+  {
+    "issue_id": "ISS-101",
+    "title": "Fix navbar alignment on mobile",
+    "priority": "medium",
+    "status": "open"
+  },
+  {
+    "issue_id": "ISS-102",
+    "title": "Token expires too quickly",
+    "priority": "high",
+    "status": "in_progress"
+  },
+  {
+    "issue_id": "ISS-103",
+    "title": "Update copyright footer year",
+    "priority": "low",
+    "status": "closed"
+  }
+]
