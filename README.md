@@ -13,3 +13,18 @@ From the project root directory with your virtual environment active:
 
 ```bash
 python -m source.main
+---
+
+## Week 03 - Backend & Database (FastAPI + SQLAlchemy + SQLite)
+- Student: Sarah Abu-Nadi (sarahabunadi)
+- Supervisor / Reviewer: GhostReaperXX
+- Backend Source: backend/ (database.py, models.py, schemas.py, crud.py, main.py)
+- Dependencies: requirements.txt
+- API & Persistence Evidence: docs/week-03/API_EVIDENCE.md
+
+### Run Backend
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn backend.main:app --reload
+```
