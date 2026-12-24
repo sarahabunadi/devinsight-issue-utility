@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ "Edit Issue" if issue else "New Issue" }} — DevInsight{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">{{ "Edit Issue #" ~ issue.id if issue else "Create New Issue" }}</h1>
+
+        {% if error %}
+          <div class="alert alert-danger" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ '/issues/' ~ issue.id ~ '/edit' if issue else '/issues/new' }}" novalidate>
+          <div class="mb-3">
+            <label for="title" class="form-label">Title *</label>
+            <input type="text" class="form-control" id="title" name="title" required minlength="3" maxlength="120"
+                   value="{{ form_data.title if form_data else (issue.title if issue else '') }}">
+            <div class="form-text">Between 3 and 120 characters.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4" maxlength="2000">{{ form_data.description if form_data else (issue.description if issue else '') }}</textarea>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6">
+              <label for="priority" class="form-label">Priority</label>
+              {% set cur_priority = form_data.priority if form_data else (issue.priority if issue else 'medium') %}
+              <select class="form-select" id="priority" name="priority">
+                {% for p in ["low", "medium", "high", "critical"] %}
+                  <option value="{{ p }}" {% if cur_priority == p %}selected{% endif %}>{{ p }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            {% if issue %}
+              <div class="col-12 col-sm-6">
+                <label for="status" class="form-label">Status</label>
+                {% set cur_status = form_data.status if form_data else issue.status %}
+                <select class="form-select" id="status" name="status">
+                  {% for s in ["Draft", "Open", "InProgress", "Resolved", "Rejected"] %}
+                    <option value="{{ s }}" {% if cur_status == s %}selected{% endif %}>{{ s }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary">{{ "Save Changes" if issue else "Create Issue" }}</button>
+            <a href="{{ '/issues/' ~ issue.id if issue else '/' }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

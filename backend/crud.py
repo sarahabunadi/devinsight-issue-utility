@@ -1,4 +1,5 @@
-﻿from sqlalchemy.exc import SQLAlchemyError
+﻿from sqlalchemy import or_
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from backend.models import Issue
 from backend.schemas import IssueCreate, IssueUpdate
@@ -25,6 +26,7 @@ def list_issues(
     db: Session,
     status: str | None = None,
     priority: str | None = None,
+    q: str | None = None,
     skip: int = 0,
     limit: int = 50,
 ) -> list[Issue]:
@@ -33,6 +35,9 @@ def list_issues(
         query = query.filter(Issue.status == status)
     if priority:
         query = query.filter(Issue.priority == priority)
+    if q and q.strip():
+        pattern = f"%{q.strip()}%"
+        query = query.filter(or_(Issue.title.ilike(pattern), Issue.description.ilike(pattern)))
     return query.order_by(Issue.id.desc()).offset(skip).limit(limit).all()
 
 
