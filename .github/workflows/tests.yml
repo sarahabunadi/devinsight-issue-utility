@@ -26,6 +26,7 @@ jobs:
 
       - name: Run pytest
         env:
+          PYTHONPATH: "."
           JWT_SECRET: "test-secret-key-for-ci-only-minimum-32-chars"
           DATABASE_URL: "sqlite:///./test.db"
-        run: pytest -v
+        run: python -m pytest -v
