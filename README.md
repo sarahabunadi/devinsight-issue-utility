@@ -28,3 +28,8 @@ python -m source.main
 pip install -r requirements.txt
 uvicorn backend.main:app --reload
 ```
+
+## Known limits
+- Access tokens are not revoked on logout.
+- Login endpoints do not yet enforce rate limiting.
+- Public registration always assigns the `member` role; admin privileges are not self-service.
