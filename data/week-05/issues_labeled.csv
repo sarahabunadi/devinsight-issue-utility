@@ -1,0 +1,33 @@
+﻿id,text,category
+1,"Login endpoint returns 500 error on invalid password",bug
+2,"Database migration fails with sqlite operational error",bug
+3,"PATCH /issues/{id} throws unhandled exception when id missing",bug
+4,"App crashes on startup if PYTHON_ENV is unset",bug
+5,"Form submission drops status field on validation retry",bug
+6,"Duplicate issue rows appear after concurrent requests",bug
+7,"Navbar collapses off-screen on 360px mobile viewport",ui
+8,"Status badge contrast is hard to read in light theme",ui
+9,"Edit form textarea overflows card border on Safari",ui
+10,"Search input loses focus after pressing clear button",ui
+11,"Align action buttons on issue cards for narrow screens",ui
+12,"Add loading spinner while inline status PATCH is running",ui
+13,"Add CSV export endpoint for filtered issues",feature
+14,"Support assigning labels and due dates to issues",feature
+15,"Add pagination metadata to GET /issues response",feature
+16,"Allow bulk closing resolved issues from dashboard",feature
+17,"Add webhook notification on critical issue creation",feature
+18,"Support filtering issues by assignee username",feature
+19,"Document local uvicorn startup steps in README",docs
+20,"Add Week 04 UI verification checklist and screenshots guide",docs
+21,"Clarify SQLite backup and reset instructions in docs",docs
+22,"Document environment variables for database URL",docs
+23,"Add contributor PR review guide for collaborators",docs
+24,"Update OpenAPI examples for PATCH /issues/{id}",docs
+25,"Login endpoint returns 500 error on invalid password",bug
+26,"Navbar collapses off-screen on 360px mobile viewport",ui
+27,"Add CSV export endpoint for filtered issues",feature
+28,"Document local uvicorn startup steps in README",docs
+29,"SQLite lock timeout during heavy write transactions",bug
+30,"Modal backdrop stays visible after cancelling delete",ui
+31,"Add keyboard shortcut to focus search bar",feature
+32,"Add troubleshooting section for Windows PowerShell venv",docs

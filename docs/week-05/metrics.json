@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "rows_total": 32,
+  "train_rows": 25,
+  "test_rows": 7,
+  "missing_text_rows": 0,
+  "repeated_text_groups": 4,
+  "class_counts": {
+    "bug": 8,
+    "ui": 8,
+    "feature": 8,
+    "docs": 8
+  },
+  "baseline_accuracy": 0.1429,
+  "model_accuracy": 0.4286,
+  "macro_f1": 0.35,
+  "weighted_f1": 0.3429,
+  "errors": [
+    {
+      "id": 2,
+      "text": "Database migration fails with sqlite operational error",
+      "true": "bug",
+      "pred": "docs"
+    },
+    {
+      "id": 3,
+      "text": "PATCH /issues/{id} throws unhandled exception when id missing",
+      "true": "bug",
+      "pred": "docs"
+    },
+    {
+      "id": 5,
+      "text": "Form submission drops status field on validation retry",
+      "true": "bug",
+      "pred": "ui"
+    },
+    {
+      "id": 11,
+      "text": "Align action buttons on issue cards for narrow screens",
+      "true": "ui",
+      "pred": "docs"
+    }
+  ]
+}
